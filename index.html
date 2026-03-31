@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Untuk Sayanggg 🤍</title>
+
+<style>
+html { scroll-behavior:smooth; }
+
+body{
+  margin:0;
+  font-family:'Segoe UI',sans-serif;
+  background:black;
+  color:white;
+  text-align:center;
+  overflow-x:hidden;
+}
+
+/* VIDEO BG */
+video.bg{
+  position:fixed;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  z-index:-2;
+  filter:brightness(50%);
+}
+
+/* OVERLAY */
+body::before{
+  content:"";
+  position:fixed;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.4);
+  z-index:-1;
+}
+
+/* CONTAINER */
+.container{
+  max-width:500px;
+  margin:auto;
+  padding:20px;
+}
+
+/* BOX */
+.box{
+  background:rgba(0,0,0,0.65);
+  padding:20px;
+  border-radius:25px;
+  margin-bottom:20px;
+  backdrop-filter:blur(10px);
+  box-shadow:0 0 20px rgba(255,105,135,0.3);
+}
+
+/* SLIDER */
+.slider{
+  display:flex;
+  overflow-x:auto;
+  gap:10px;
+  scroll-snap-type:x mandatory;
+}
+
+.slider img{
+  width:80%;
+  border-radius:20px;
+  scroll-snap-align:center;
+}
+
+/* BUTTON */
+button{
+  margin-top:10px;
+  padding:10px;
+  border:none;
+  border-radius:15px;
+  background:linear-gradient(45deg,#ff6f91,#ff9671);
+  color:white;
+  cursor:pointer;
+  width:100%;
+}
+
+/* INPUT */
+input{
+  padding:10px;
+  border-radius:10px;
+  border:none;
+  width:90%;
+}
+
+/* LOVE */
+.love{
+  position:absolute;
+  animation:fall linear infinite;
+}
+
+@keyframes fall{
+  0%{transform:translateY(-100px);}
+  100%{transform:translateY(100vh);}
+}
+</style>
+</head>
+
+<body>
+
+<video class="bg" id="bgVideo" autoplay muted loop playsinline>
+  <source src="videomp4.mp4" type="video/mp4">
+</video>
+
+<div class="container">
+
+<button onclick="startVideo()">Klik ini dulu yaa 🥺🎵</button>
+
+<!-- FOTO SLIDER -->
+<div class="box">
+<div class="slider">
+<img src="fotoA.jpeg">
+<img src="fotoB.jpeg">
+<img src="fotoC.jpeg">
+<img src="fotoD.jpeg">
+<img src="fotoE.jpeg">
+<img src="fotoF.jpeg">
+<img src="fotoG.jpeg">
+<img src="fotoH.jpeg">
+<img src="fotoI.jpeg">
+<img src="fotoJ.jpeg">
+</div>
+</div>
+
+<!-- INTRO -->
+<div class="box">
+<h2 id="judul"></h2>
+<p id="intro"></p>
+</div>
+
+<!-- TEBAKAN -->
+<div class="box">
+<p>Tebak deh... siapa yang paling bangga sama kamu hari ini? 😏</p>
+<input id="jawab">
+<button onclick="cek()">Jawab 🤔</button>
+<p id="hasil"></p>
+</div>
+
+<!-- RANDOM -->
+<div class="box">
+<button onclick="randomTextFunc()">Klik kalau lagi iseng 😆</button>
+<p id="randomText"></p>
+</div>
+
+<!-- CAPEK -->
+<div class="box">
+<button onclick="capek()">Klik kalau kamu capek 🥺</button>
+<p id="capekText" style="display:none;"></p>
+</div>
+
+<!-- GAME -->
+<div class="box">
+<button onclick="nextGame()">Lanjut ya 😏</button>
+<p id="game2"></p>
+</div>
+
+<!-- ENDING -->
+<div class="box">
+<button onclick="ending()">Ini terakhir... jangan klik 😡</button>
+<p id="endingText"></p>
+</div>
+
+</div>
+
+<script>
+
+// VIDEO SOUND
+function startVideo(){
+ let vid=document.getElementById("bgVideo");
+ vid.muted=false;
+ vid.play();
+}
+
+// NAMA
+let nama="Pacar bubub yang super ganteng 😆🤍";
+let i=0;
+function ketikNama(){
+ if(i<nama.length){
+  document.getElementById("judul").innerHTML+=nama.charAt(i);
+  i++;
+  setTimeout(ketikNama,70);
+ }
+}
+ketikNama();
+
+// INTRO GEMES
+document.getElementById("intro").innerHTML=
+"Haloo kamuuu 😆🤍<br><br>" +
+"Hari pertama kerja yaa?? ciee jadi orang sibuk 😎✨<br><br>" +
+"Aku tau kamu keliatan santai... padahal dalemnya: 'ini aku harus ngapain ya 😭'<br><br>" +
+"Tapi gapapa, kamu udah berani jalanin 💪<br><br>" +
+"Aku bangga banget sama kamu 🤍";
+
+// LOVE
+for(let i=0;i<25;i++){
+ let l=document.createElement("div");
+ l.innerHTML="❤️";
+ l.className="love";
+ l.style.left=Math.random()*100+"vw";
+ l.style.animationDuration=(Math.random()*3+3)+"s";
+ document.body.appendChild(l);
+}
+
+// TEBAKAN
+function cek(){
+ let j=document.getElementById("jawab").value.toLowerCase();
+ if(j.includes("aku")){
+  document.getElementById("hasil").innerHTML="Yey bener 😆🤍 emang aku dong 😤";
+ } else {
+  document.getElementById("hasil").innerHTML="Salah 😤 jawabannya AKU yaaa 🤍";
+ }
+}
+
+// RANDOM
+function randomTextFunc(){
+ let arr=[
+ "minum air ya ganteng 😤",
+ "jangan lupa makan 😡",
+ "jangan lupa sholattttt 😡",
+ "aku kangen 😭",
+ "kamu ganteng banget 😳",
+ "fokus kerja ya 😤",
+ "jangan genit ya 😡😆",
+ "I love youuuuu ❤️"
+ ];
+ let r=arr[Math.floor(Math.random()*arr.length)];
+ document.getElementById("randomText").innerHTML=r;
+}
+
+// CAPEK
+function capek(){
+ let el=document.getElementById("capekText");
+ el.style.display="block";
+ el.innerHTML="Sini aku peluk 🤍🥺<br><br>Kamu hebat banget 💖";
+}
+
+// GAME
+function nextGame(){
+ document.getElementById("game2").innerHTML=
+ "Pertanyaan penting 😏<br><br>Kamu kangen aku ga?? 😆";
+}
+
+// ENDING
+function ending(){
+ document.getElementById("endingText").innerHTML=
+ "Aku cuma mau bilang... 🤍<br><br>" +
+ "Hari ini mungkin capek ya 😭<br><br>" +
+ "Tapi kamu udah jalanin semuanya, dan itu keren banget 😤💖<br><br>" +
+ "Aku bangga sama kamu 🤍<br><br>" +
+ "Kalau capek, istirahat ya 🥺<br><br>" +
+ "Dan inget... ada aku di sini 😆<br><br>" +
+ "jangan genit ya 😡😆<br><br>" +
+ "Aku sayang kamu 🤍";
+}
+
+</script>
+
+</body>
+</html>
